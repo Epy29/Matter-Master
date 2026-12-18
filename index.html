@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter Master</title>
+<!-- Fonts load when online; without internet the browser uses normal fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================================================== -->
+<!-- index.html                                            -->
+<!-- Every screen of the app is a <section class="screen">. -->
+<!-- main.js shows one screen at a time and hides the rest. -->
+<!-- Text inside data-t="key" comes from lang.js.           -->
+<!-- ===================================================== -->
+
+
+<!-- ----------------------------------------------------- -->
+<!-- TOP BAR: app name (goes home), points, sound, language -->
+<!-- ----------------------------------------------------- -->
+<header class="topbar">
+  <button id="btn-home" class="brand" type="button">⚗️ Matter Master</button>
+  <div class="topbar-right">
+    <span id="points" class="chip"></span>
+    <button id="btn-sound" class="ctl" type="button"></button>
+    <button id="btn-lang" class="ctl" type="button"></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Home - menu of all steps and the badges        -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-home">
+    <div class="hero">
+      <h1 data-t="homeTitle"></h1>
+      <p class="lead" data-t="homeLead"></p>
+    </div>
+    <div id="home-menu" class="menu"></div>
+    <div class="panel">
+      <h2 data-t="badgesTitle"></h2>
+      <div id="home-badges" class="badges"></div>
+    </div>
+    <div><button id="btn-reset" class="ctl" type="button" data-t="reset"></button></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Learn - particles in solid, liquid and gas     -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-learn" hidden>
+    <div class="bar">
+      <div>
+        <p class="step" data-step="1"></p>
+        <h1 data-t="learnTitle"></h1>
+        <p class="lead" data-t="learnLead"></p>
+      </div>
+      <button id="learn-pause" class="ctl" type="button"></button>
+    </div>
+
+    <div class="states">
+      <article class="state" data-s="solid">
+        <h2 data-t="solid"></h2>
+        <canvas class="box" id="learn-solid"></canvas>
+        <ul class="facts">
+          <li><b data-t="factArranged"></b><span data-t="solidArr"></span></li>
+          <li><b data-t="factMove"></b><span data-t="solidMove"></span></li>
+          <li><b data-t="factExample"></b><span data-t="solidEx"></span></li>
+        </ul>
+      </article>
+      <article class="state" data-s="liquid">
+        <h2 data-t="liquid"></h2>
+        <canvas class="box" id="learn-liquid"></canvas>
+        <ul class="facts">
+          <li><b data-t="factArranged"></b><span data-t="liquidArr"></span></li>
+          <li><b data-t="factMove"></b><span data-t="liquidMove"></span></li>
+          <li><b data-t="factExample"></b><span data-t="liquidEx"></span></li>
+        </ul>
+      </article>
+      <article class="state" data-s="gas">
+        <h2 data-t="gas"></h2>
+        <canvas class="box" id="learn-gas"></canvas>
+        <ul class="facts">
+          <li><b data-t="factArranged"></b><span data-t="gasArr"></span></li>
+          <li><b data-t="factMove"></b><span data-t="gasMove"></span></li>
+          <li><b data-t="factExample"></b><span data-t="gasEx"></span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="actions"><button id="learn-next" class="btn-main" type="button" data-t="nextLab"></button></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Lab - heat and cool water, watch the 4 changes -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-lab" hidden>
+    <div>
+      <p class="step" data-step="2"></p>
+      <h1 data-t="labTitle"></h1>
+      <p class="lead" data-t="labLead"></p>
+    </div>
+
+    <div class="two-cols">
+      <canvas class="box" id="lab-canvas"></canvas>
+      <div class="panel lab-controls">
+        <div class="readout">
+          <div><span data-t="temperature"></span><strong id="lab-temp"></strong></div>
+          <div><span data-t="stateNow"></span><strong id="lab-state"></strong></div>
+        </div>
+        <input type="range" id="lab-slider" class="thermo" min="-10" max="110" step="1" value="20">
+        <p class="hint" data-t="labScale"></p>
+        <div class="row">
+          <button id="lab-cool" class="btn cool" type="button" data-t="cool"></button>
+          <button id="lab-heat" class="btn heat" type="button" data-t="heat"></button>
+        </div>
+        <div id="lab-change" class="change-banner" hidden></div>
+        <p id="lab-caption" class="caption"></p>
+      </div>
+    </div>
+
+    <h2 data-t="labWatchTitle"></h2>
+    <div id="lab-cards" class="change-cards"></div>
+
+    <div class="actions"><button id="lab-next" class="btn-main" type="button" data-t="nextQuiz"></button></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Quiz 1 (LO1) - drag items into the right box   -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-lo1" hidden>
+    <div class="bar">
+      <div>
+        <p class="step" data-step="3"></p>
+        <h1 data-t="lo1Title"></h1>
+        <p class="lead" data-t="lo1Lead"></p>
+        <p class="standard" data-t="std_lo1"></p>
+      </div>
+      <span id="lo1-score" class="chip big"></span>
+    </div>
+
+    <div id="lo1-quiz">
+      <div id="lo1-tray" class="tray"></div>
+      <div class="bins">
+        <div class="bin" id="lo1-bin-solid" data-state="solid"><h3 data-t="solid"></h3><div class="bin-items"></div></div>
+        <div class="bin" id="lo1-bin-liquid" data-state="liquid"><h3 data-t="liquid"></h3><div class="bin-items"></div></div>
+        <div class="bin" id="lo1-bin-gas" data-state="gas"><h3 data-t="gas"></h3><div class="bin-items"></div></div>
+      </div>
+    </div>
+    <div id="lo1-result" class="result" hidden></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Quiz 2 (LO2) - describe particles of each state -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-lo2" hidden>
+    <div class="bar">
+      <div>
+        <p class="step" data-step="4"></p>
+        <h1 data-t="lo2Title"></h1>
+        <p class="lead" data-t="lo2Lead"></p>
+        <p class="standard" data-t="std_lo2"></p>
+      </div>
+      <span id="lo2-score" class="chip big"></span>
+    </div>
+
+    <div id="lo2-quiz" class="two-cols">
+      <div>
+        <h2 id="lo2-state" class="state-title"></h2>
+        <canvas class="box" id="lo2-canvas"></canvas>
+      </div>
+      <div class="panel">
+        <p class="q" data-t="arrangeQ"></p>
+        <div id="lo2-arrange" class="options"></div>
+        <p class="q" data-t="moveQ"></p>
+        <div id="lo2-move" class="options"></div>
+        <p id="lo2-feedback" class="fb"></p>
+        <div class="row">
+          <button id="lo2-check" class="btn-main" type="button" data-t="check"></button>
+          <button id="lo2-next" class="btn-main" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div id="lo2-result" class="result" hidden></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Quiz 3 (LO3) - predict the change when cooled  -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-lo3" hidden>
+    <div class="bar">
+      <div>
+        <p class="step" data-step="5"></p>
+        <h1 data-t="lo3Title"></h1>
+        <p class="lead" data-t="lo3Lead"></p>
+        <p class="standard" data-t="std_lo3"></p>
+      </div>
+      <span id="lo3-score" class="chip big"></span>
+    </div>
+
+    <div id="lo3-quiz" class="two-cols">
+      <div>
+        <div class="scenario">
+          <span id="lo3-icon" class="scenario-icon"></span>
+          <div>
+            <p id="lo3-number" class="step"></p>
+            <p id="lo3-text" class="scenario-text"></p>
+            <p id="lo3-start" class="hint"></p>
+          </div>
+        </div>
+        <canvas class="box" id="lo3-canvas"></canvas>
+        <!-- Loop progress bar: start state → new state -->
+        <div class="loop-bar">
+          <div class="loop-track"><div id="lo3-bar-fill" class="loop-fill"></div></div>
+        </div>      </div>
+      <div class="panel">
+        <p class="q" data-t="newStateQ"></p>
+        <div id="lo3-states" class="options"></div>
+        <p class="q" data-t="changeQ"></p>
+        <div id="lo3-changes" class="options"></div>
+        <p id="lo3-feedback" class="fb"></p>
+        <div class="row">
+          <button id="lo3-check" class="btn-main" type="button" data-t="check"></button>
+          <button id="lo3-next" class="btn-main" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div id="lo3-result" class="result" hidden></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Quiz 4 (LO4) - choose the right explanation    -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-lo4" hidden>
+    <div class="bar">
+      <div>
+        <p class="step" data-step="6"></p>
+        <h1 data-t="lo4Title"></h1>
+        <p class="lead" data-t="lo4Lead"></p>
+        <p class="standard" data-t="std_lo4"></p>
+      </div>
+      <span id="lo4-score" class="chip big"></span>
+    </div>
+
+    <div id="lo4-quiz" class="two-cols">
+      <canvas class="box" id="lo4-canvas"></canvas>
+      <div class="panel">
+        <div class="scenario">
+          <span id="lo4-icon" class="scenario-icon"></span>
+          <div>
+            <p id="lo4-number" class="step"></p>
+            <p id="lo4-text" class="scenario-text"></p>
+          </div>
+        </div>
+        <p class="q" data-t="lo4Question"></p>
+        <div id="lo4-options" class="options"></div>
+        <p id="lo4-feedback" class="fb"></p>
+        <div class="row">
+          <button id="lo4-check" class="btn-main" type="button" data-t="check"></button>
+          <button id="lo4-next" class="btn-main" type="button"></button>
+        </div>
+      </div>
+    </div>
+    <div id="lo4-result" class="result" hidden></div>
+  </section>
+
+
+  <!-- ----------------------------------------------------- -->
+  <!-- SCREEN: Results - score of each LO vs its standard     -->
+  <!-- ----------------------------------------------------- -->
+  <section class="screen" id="screen-results" hidden>
+    <div>
+      <p class="step" data-step="7"></p>
+      <h1 data-t="resultsTitle"></h1>
+      <p class="lead" data-t="resultsLead"></p>
+    </div>
+    <table class="results-table">
+      <thead>
+        <tr><th data-t="colObjective"></th><th data-t="colScore"></th><th data-t="colStandard"></th><th data-t="colStatus"></th></tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <p class="big-points"><span data-t="totalPoints"></span>: <strong id="results-points"></strong></p>
+    <div class="panel">
+      <h2 data-t="badgesTitle"></h2>
+      <div id="results-badges" class="badges"></div>
+    </div>
+    <div class="actions"><button id="results-home" class="btn-main" type="button" data-t="backHome"></button></div>
+  </section>
+
+</main>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- POP-UP: small message when a badge is earned           -->
+<!-- ----------------------------------------------------- -->
+<div id="toast" class="toast" hidden></div>
+
+
+<!-- ----------------------------------------------------- -->
+<!-- SCRIPTS: order matters (text first, then the engine)   -->
+<!-- ----------------------------------------------------- -->
+<script src="lang.js"></script>
+<script src="particles.js"></script>
+<script src="main.js"></script>
+<script src="lab.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
